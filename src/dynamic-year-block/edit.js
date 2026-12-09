@@ -1,5 +1,20 @@
 /* global dynamicYearBlockData */
 
+/*
+ * Use the classic JSX transform so the build depends on `wp-element`
+ * instead of `react-jsx-runtime`, which only exists in WordPress 6.6+.
+ *
+ * @jsxRuntime classic
+ * @jsx createElement
+ * @jsxFrag Fragment
+ */
+
+/**
+ * WordPress dependencies
+ */
+import { createElement, Fragment } from '@wordpress/element';
+import { dateI18n } from '@wordpress/date';
+
 /**
  * Inspector Controls and react hook with all the necessary props.
  *
@@ -43,9 +58,8 @@ export default function Edit( {
 	}, // The default value is saved on block.json.
 	setAttributes,
 } ) {
-	// TODO: Import dateI18n from @wordpress/date so the build declares the dependency explicitly.
 	// Define the two-digit year for the help text.
-	const year = wp.date.dateI18n( 'y' );
+	const year = dateI18n( 'y' );
 
 	// Block properties.
 	const blockProps = useBlockProps();
@@ -163,7 +177,7 @@ export default function Edit( {
 	);
 
 	// Get the current year.
-	const currentYear = wp.date.dateI18n( safeFormat );
+	const currentYear = dateI18n( safeFormat );
 
 	// Add a small margin to the help text.
 	const editorInlineStyle = `

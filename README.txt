@@ -1,10 +1,10 @@
 === Dynamic Year Block ===
 Contributors:      pagelab, epicostudio
 Tags:              year, date, dynamic, copyright, footer
-Tested up to:      7.1
+Tested up to:      7.2
 Requires at least: 6.4
 Requires PHP:      7.4
-Stable tag:        1.0.1
+Stable tag:        1.0.2
 License:           GPL 2.0 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 Donate link:       https://ubr.link/donate-wp
@@ -94,6 +94,12 @@ You can help with a [donation](https://ubr.link/donate-wp), by [visiting our web
 
 
 == Changelog ==
+
+= 1.0.2 =
+* Confirmed compatibility with WordPress 7.2.
+* Bug fix: restore the block in the editor on WordPress 6.4 and 6.5, where it appeared as an unsupported block.
+* Bug fix: show site titles with special characters, such as "&", correctly in the editor preview.
+* Code quality: declare the date library as an explicit editor dependency.
 
 = 1.0.1 =
 * Confirmed compatibility with WordPress 7.1, including the always-iframed post editor.
