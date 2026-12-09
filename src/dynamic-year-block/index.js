@@ -1,3 +1,16 @@
+/*
+ * Use the classic JSX transform so the build depends on `wp-element`
+ * instead of `react-jsx-runtime`, which only exists in WordPress 6.6+.
+ *
+ * @jsxRuntime classic
+ * @jsx createElement
+ */
+
+/**
+ * WordPress dependencies
+ */
+import { createElement } from '@wordpress/element';
+
 /**
  * Registers a new block provided a unique name and an object defining its behavior.
  *

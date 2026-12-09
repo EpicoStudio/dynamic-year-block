@@ -3,9 +3,8 @@
  * Plugin Name:       Dynamic Year Block
  * Plugin URI:        https://github.com/EpicoStudio/dynamic-year-block
  * Description:       Display a copyright notice in your footer with the current year.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.4
- * Tested up to:      7.1
  * Requires PHP:      7.4
  * Author:            Márcio Duarte
  * Author URI:        https://epico.studio
@@ -63,10 +62,12 @@ if ( ! function_exists( 'epico_register_block_dynamic_year_block' ) ) {
 		}
 
 		// Add variables for usage on the block editor.
+		// React escapes text and attributes itself, so pass plain values instead of HTML-escaped ones.
+		// Decode the same 'display' title used by render.php so the preview matches the frontend.
 		wp_add_inline_script( 'epico-dynamic-year-block-editor-script', 'const dynamicYearBlockData = ' . wp_json_encode( array(
-			'siteTitle' => esc_html( get_bloginfo( 'name' ) ),
-			'siteUrl' => esc_url( get_bloginfo( 'url' ) ),
-		) ), 'before' );
+			'siteTitle' => html_entity_decode( get_bloginfo( 'name', 'display' ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ),
+			'siteUrl'   => esc_url_raw( get_bloginfo( 'url' ) ),
+		), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ) . ';', 'before' );
 
 		// Load available translations ($path is not needed here, as this is hosted on WordPress.org).
 		// The generated HTML tag ID gains a `-js` suffix, but that suffix is not part of the registered script handle.
